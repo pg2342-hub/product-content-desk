@@ -20,7 +20,7 @@ Open Food Facts is a crowd-built catalogue, not a retailer's. It is a fair stand
    - A naive rule flags 15.7% of products, and half of those flags are false: cocoa butter, cream of tartar, almond milk, refined soybean oil.
    - A rules file that knows those look-alikes is right on 92% of its flags, tested on products it was not written against.
    - What is left is a long tail: "cheese alternative", "sunflower milk", garbled photo text.
-5. **Most of the fix is not AI.** Copying fields across from the feed, re-checking listings when the feed changes, and screening for allergens are all rules. AI earns its place in three narrower jobs: the long tail the rules miss, a reason a reviewer can check in seconds, and mapping categories once.
+5. **Most of the fix is not AI.** For products in the supplier feed, copying fields across, re-checking when the feed changes, and screening for allergens are all rules. AI earns its place in narrower jobs: the long tail the rules miss, a reason a reviewer can check in seconds, and mapping categories once. Its biggest job is outside the feed: reading label photos for the 62% of US listings that have no supplier record.
 
 **Recommendation: deliver two things first.** Sync from the feed, then an allergen review queue: rules flag, AI explains and catches the long tail, a person approves. Everything else waits.
 
@@ -96,9 +96,11 @@ The supplier uses 218 categories. The listings use 3,364 distinct category tags.
 | 3 | Allergen review queue: rules flag, AI explains and catches the long tail, a person approves | Rules first, AI second, a person decides | High: about 7% of listings, and a safety field | Medium | Contained: nothing changes without approval |
 | 4 | Map supplier categories to the store's categories | AI once, then a table | Medium | Low | Low |
 | 5 | Check nutrition arithmetic (stated calories against the nutrients) | Plain rules | Low: 5.8% of listings have an error, mostly calories | Low | Low |
-| 6 | Read ingredients from label photos | AI, but not now | Low here: the feed already has ingredients for every product | Medium | Medium |
+| 6 | Read ingredients from label photos, for products with no supplier record | AI, with a person approving allergens | High where it applies: 62% of US listings have no supplier record | Medium | Medium: photos are partial and blurred |
 
-**Deliver first: #1 with #2, then #3.** Sync closes most gaps, but it pours supplier ingredients into listings that a person has never checked. So the allergen queue has to ship with it. Together they make the content desk trustworthy, then complete. #4 is a one-week job that can follow. #6 is the one people usually ask for first, and the one this data says to leave for last.
+**Deliver first: #1 with #2, then #3.** Sync closes most gaps, but it pours supplier ingredients into listings that a person has never checked. So the allergen queue has to ship with it. Together they make the content desk trustworthy, then complete. #4 is a one-week job that can follow.
+
+**#6 is the next real AI project, and it depends on how a store's catalogue splits.** For products in the supplier feed, photos add little. But 596,171 of the 959,761 US listings (62%) have no supplier record at all. 491,918 of those have no ingredients, and 314,396 have label photos. Open Food Facts lists far more small brands and imports than a typical supermarket stocks, so a real store's share will be lower. Measuring it is the first question to ask the client.
 
 ## Money, with every assumption stated
 
