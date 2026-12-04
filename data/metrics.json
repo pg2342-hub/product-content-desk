@@ -1,0 +1,80 @@
+{
+  "usda_products": 443254,
+  "off_us_products": 959761,
+  "matched": 363590,
+  "matched_copied_from_usda": 298137,
+  "independent": 63934,
+  "fields": {
+    "ingredients": {
+      "listing_missing": 45583,
+      "listing_missing_pct": 71.3,
+      "supplier_has_pct": 100.0,
+      "missing_but_supplier_has": 45579,
+      "missing_but_supplier_has_pct": 71.3
+    },
+    "category": {
+      "listing_missing": 46822,
+      "listing_missing_pct": 73.2,
+      "supplier_has_pct": 100.0,
+      "missing_but_supplier_has": 46808,
+      "missing_but_supplier_has_pct": 73.2
+    },
+    "quantity": {
+      "listing_missing": 45866,
+      "listing_missing_pct": 71.7,
+      "supplier_has_pct": 99.4,
+      "missing_but_supplier_has": 45593,
+      "missing_but_supplier_has_pct": 71.3
+    },
+    "brand": {
+      "listing_missing": 24288,
+      "listing_missing_pct": 38.0,
+      "supplier_has_pct": 100.0,
+      "missing_but_supplier_has": 24288,
+      "missing_but_supplier_has_pct": 38.0
+    },
+    "product_name": {
+      "listing_missing": 416,
+      "listing_missing_pct": 0.7,
+      "supplier_has_pct": 94.1,
+      "missing_but_supplier_has": 392,
+      "missing_but_supplier_has_pct": 0.6
+    }
+  },
+  "supplier_changed_after_listing_edit": 13851,
+  "supplier_changed_after_listing_edit_pct": 21.7,
+  "supplier_versions_gt1_pct": 73.4,
+  "supplier_versions_median": 3.0,
+  "listing_quality_error_pct": 5.8,
+  "supplier_categories": 218,
+  "listing_categories": 3364,
+  "supplier_source_split": {
+    "LI": 59397,
+    "GDSN": 4498,
+    "NZGDSN": 39
+  },
+  "allergen": {
+    "pairs_both_have_ingredients": 18351,
+    "keyword_flagged": 2878,
+    "keyword_flagged_pct": 15.7,
+    "sample": 100,
+    "sample_real": 47,
+    "sample_tag_missing": 19,
+    "sample_text_missing": 28,
+    "sample_false_alarm": 50,
+    "sample_unclear": 3,
+    "estimated_real_products": 1353,
+    "estimated_real_pct": 7.4,
+    "estimated_real_pct_low": 5.8,
+    "estimated_real_pct_high": 8.9
+  },
+  "rules": {
+    "holdout": 50,
+    "holdout_real": 46,
+    "holdout_false_alarm": 3,
+    "holdout_unclear": 1,
+    "holdout_precision_pct": 92.0,
+    "holdout_precision_low_pct": 84.5,
+    "holdout_precision_high_pct": 99.5
+  }
+}

@@ -1,0 +1,100 @@
+{"i": 0, "gtin": "00658010116930", "flagged": {"gluten": "barley"}, "verdict": "unclear", "note": "second look: also contains wheatgrass juice; whether that must be declared as wheat is unclear", "corrected": true}
+{"i": 1, "gtin": "00852457007756", "flagged": {"milk": "milk"}, "verdict": "keyword false positive", "note": "coconut milk"}
+{"i": 2, "gtin": "00051000143310", "flagged": {"soybeans": "soy"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 3, "gtin": "00076057018091", "flagged": {"sesame-seeds": "sesame"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 4, "gtin": "00021908243870", "flagged": {"milk": "butter"}, "verdict": "keyword false positive", "note": "cocoa butter"}
+{"i": 5, "gtin": "00850026969290", "flagged": {"peanuts": "peanut"}, "verdict": "keyword false positive", "note": "says peanut-free"}
+{"i": 6, "gtin": "00858045004725", "flagged": {"nuts": "macadamia"}, "verdict": "unclear", "note": "macadamia oil: a tree nut oil, label rules unclear"}
+{"i": 7, "gtin": "00012546014175", "flagged": {"soybeans": "soy"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 8, "gtin": "00856624004883", "flagged": {"milk": "milk"}, "verdict": "keyword false positive", "note": "almond milk"}
+{"i": 9, "gtin": "00721134700801", "flagged": {"milk": "butter"}, "verdict": "keyword false positive", "note": "cocoa butter"}
+{"i": 10, "gtin": "00829262002955", "flagged": {"milk": "butter"}, "verdict": "keyword false positive", "note": "almond butter"}
+{"i": 11, "gtin": "00093966811940", "flagged": {"milk": "cheese", "eggs": "eggs"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 12, "gtin": "00016000202818", "flagged": {"gluten": "wheat", "soybeans": "soy"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 13, "gtin": "00719283920195", "flagged": {"fish": "tuna"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 14, "gtin": "00074323511024", "flagged": {"eggs": "eggs", "gluten": "wheat", "soybeans": "soy"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 15, "gtin": "00857531000050", "flagged": {"soybeans": "soy"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 16, "gtin": "00078742307237", "flagged": {"milk": "butter", "eggs": "eggs", "soybeans": "soy"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 17, "gtin": "00724520403706", "flagged": {"soybeans": "soy"}, "verdict": "keyword false positive", "note": "highly refined soybean oil is exempt"}
+{"i": 18, "gtin": "00857488004347", "flagged": {"milk": "cream"}, "verdict": "keyword false positive", "note": "cream of tartar"}
+{"i": 19, "gtin": "00041420069987", "flagged": {"milk": "milk", "eggs": "eggs", "peanuts": "peanut", "gluten": "wheat", "soybeans": "soy"}, "verdict": "keyword false positive", "note": "facility statement, not an ingredient"}
+{"i": 20, "gtin": "00815863020054", "flagged": {"soybeans": "soy"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 21, "gtin": "00050702520481", "flagged": {"milk": "whey", "eggs": "egg"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 22, "gtin": "00687456214153", "flagged": {"milk": "butter"}, "verdict": "keyword false positive", "note": "cocoa butter"}
+{"i": 23, "gtin": "00021908122786", "flagged": {"milk": "butter"}, "verdict": "keyword false positive", "note": "cocoa butter"}
+{"i": 24, "gtin": "00625573200406", "flagged": {"soybeans": "soy"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 25, "gtin": "00024126018312", "flagged": {"soybeans": "soy"}, "verdict": "listing text lacks it", "note": "second look: soy lecithin ends the supplier's list; the listing's text is cut off before it", "corrected": true}
+{"i": 26, "gtin": "00028400259552", "flagged": {"milk": "butter"}, "verdict": "keyword false positive", "note": "peanut butter"}
+{"i": 27, "gtin": "00687456223667", "flagged": {"milk": "butter"}, "verdict": "keyword false positive", "note": "cocoa butter"}
+{"i": 28, "gtin": "00850007745233", "flagged": {"milk": "cheese"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 29, "gtin": "00691428000019", "flagged": {"peanuts": "peanut"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 30, "gtin": "00051500516508", "flagged": {"milk": "butter"}, "verdict": "keyword false positive", "note": "peanut butter"}
+{"i": 31, "gtin": "00028400327312", "flagged": {"milk": "cheese"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 32, "gtin": "00014100055976", "flagged": {"soybeans": "soy"}, "verdict": "listing text lacks it", "note": "second look: the supplier says 'contains: wheat, milk, soy'; the listing has no soy", "corrected": true}
+{"i": 33, "gtin": "00075185006062", "flagged": {"milk": "milk", "sesame-seeds": "sesame"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 34, "gtin": "00076057002496", "flagged": {"gluten": "wheat", "soybeans": "soy"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 35, "gtin": "00041497109098", "flagged": {"soybeans": "soy"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 36, "gtin": "00810090750897", "flagged": {"milk": "milk"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 37, "gtin": "00030223114369", "flagged": {"milk": "whey", "gluten": "wheat"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 38, "gtin": "00051933579538", "flagged": {"soybeans": "soy"}, "verdict": "keyword false positive", "note": "refined soybean oil"}
+{"i": 39, "gtin": "00072992070040", "flagged": {"milk": "milk", "nuts": "macadamia"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 40, "gtin": "00732153125353", "flagged": {"milk": "milk"}, "verdict": "keyword false positive", "note": "says not from milk"}
+{"i": 41, "gtin": "00028400310406", "flagged": {"soybeans": "soy"}, "verdict": "keyword false positive", "note": "refined soybean oil"}
+{"i": 42, "gtin": "00014500018236", "flagged": {"soybeans": "soy"}, "verdict": "keyword false positive", "note": "refined soybean oil"}
+{"i": 43, "gtin": "00850011443194", "flagged": {"milk": "butter"}, "verdict": "keyword false positive", "note": "cocoa butter"}
+{"i": 44, "gtin": "00816925020289", "flagged": {"milk": "butter"}, "verdict": "keyword false positive", "note": "non-dairy butter flavor"}
+{"i": 45, "gtin": "00054800423439", "flagged": {"milk": "whey", "gluten": "wheat"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 46, "gtin": "00029839700356", "flagged": {"peanuts": "peanut", "gluten": "wheat"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 47, "gtin": "00013120008566", "flagged": {"soybeans": "soy"}, "verdict": "keyword false positive", "note": "refined soybean oil"}
+{"i": 48, "gtin": "00078742375366", "flagged": {"gluten": "malt"}, "verdict": "keyword false positive", "note": "malt is barley, not a major allergen"}
+{"i": 49, "gtin": "00009542436087", "flagged": {"soybeans": "soy"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 50, "gtin": "00023923236059", "flagged": {"milk": "butter"}, "verdict": "keyword false positive", "note": "peanut butter"}
+{"i": 51, "gtin": "00021000026937", "flagged": {"eggs": "egg", "soybeans": "soy"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 52, "gtin": "00814558021765", "flagged": {"nuts": "cashew"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 53, "gtin": "00045255152173", "flagged": {"milk": "butter", "gluten": "malt"}, "verdict": "keyword false positive", "note": "peanut butter; rice malt"}
+{"i": 54, "gtin": "00028400310468", "flagged": {"soybeans": "soy"}, "verdict": "keyword false positive", "note": "refined soybean oil"}
+{"i": 55, "gtin": "00850026212334", "flagged": {"milk": "cream"}, "verdict": "keyword false positive", "note": "coconut cream"}
+{"i": 56, "gtin": "00038000244025", "flagged": {"gluten": "malt"}, "verdict": "keyword false positive", "note": "malt flavor is barley"}
+{"i": 57, "gtin": "00028400310581", "flagged": {"soybeans": "soy"}, "verdict": "keyword false positive", "note": "refined soybean oil"}
+{"i": 58, "gtin": "04099100021400", "flagged": {"soybeans": "soy"}, "verdict": "keyword false positive", "note": "refined soybean oil"}
+{"i": 59, "gtin": "00051500006306", "flagged": {"milk": "butter"}, "verdict": "keyword false positive", "note": "peanut butter"}
+{"i": 60, "gtin": "00013562139262", "flagged": {"gluten": "wheat"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 61, "gtin": "00856369004834", "flagged": {"milk": "butter"}, "verdict": "keyword false positive", "note": "peanut butter"}
+{"i": 62, "gtin": "00070074643984", "flagged": {"milk": "milk"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 63, "gtin": "00023700057112", "flagged": {"milk": "cream"}, "verdict": "keyword false positive", "note": "cream of tartar"}
+{"i": 64, "gtin": "00041190465200", "flagged": {"milk": "milk"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 65, "gtin": "00850000796331", "flagged": {"milk": "milk"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 66, "gtin": "00876681014229", "flagged": {"soybeans": "soy"}, "verdict": "keyword false positive", "note": "refined soybean oil"}
+{"i": 67, "gtin": "00042238341210", "flagged": {"gluten": "wheat"}, "verdict": "unclear", "note": "glucose syrup from wheat: wheat must be declared, but it carries little protein"}
+{"i": 68, "gtin": "00041415051638", "flagged": {"milk": "milk"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 69, "gtin": "00072745001222", "flagged": {"milk": "cream"}, "verdict": "keyword false positive", "note": "cream of tartar"}
+{"i": 70, "gtin": "00850018711401", "flagged": {"soybeans": "soy"}, "verdict": "keyword false positive", "note": "refined soy oil"}
+{"i": 71, "gtin": "00028400689373", "flagged": {"milk": "cheese"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 72, "gtin": "00810002320002", "flagged": {"milk": "milk"}, "verdict": "keyword false positive", "note": "coconut milk"}
+{"i": 73, "gtin": "00038000249396", "flagged": {"soybeans": "soy"}, "verdict": "keyword false positive", "note": "refined soybean oil"}
+{"i": 74, "gtin": "00051000286291", "flagged": {"eggs": "egg", "gluten": "wheat", "soybeans": "soy"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 75, "gtin": "00877448007508", "flagged": {"eggs": "eggs"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 76, "gtin": "00009542438685", "flagged": {"milk": "milk"}, "verdict": "keyword false positive", "note": "oat milk"}
+{"i": 77, "gtin": "00817670011898", "flagged": {"milk": "butter"}, "verdict": "keyword false positive", "note": "cocoa butter"}
+{"i": 78, "gtin": "00710069661011", "flagged": {"milk": "butter"}, "verdict": "keyword false positive", "note": "cocoa butter"}
+{"i": 79, "gtin": "00850026212617", "flagged": {"milk": "cream"}, "verdict": "keyword false positive", "note": "coconut cream"}
+{"i": 80, "gtin": "00030000662120", "flagged": {"milk": "butter"}, "verdict": "keyword false positive", "note": "peanut butter"}
+{"i": 81, "gtin": "00860001818598", "flagged": {"milk": "cream"}, "verdict": "keyword false positive", "note": "dairy-free cream cheese"}
+{"i": 82, "gtin": "00815196016298", "flagged": {"milk": "butter", "soybeans": "soy"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 83, "gtin": "00014100074038", "flagged": {"soybeans": "soy"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 84, "gtin": "00077567003256", "flagged": {"milk": "milk"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 85, "gtin": "00859921006499", "flagged": {"milk": "butter"}, "verdict": "keyword false positive", "note": "cocoa butter"}
+{"i": 86, "gtin": "00037695126586", "flagged": {"milk": "butter", "eggs": "eggs", "gluten": "wheat", "soybeans": "soy"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 87, "gtin": "00028400310505", "flagged": {"soybeans": "soy"}, "verdict": "keyword false positive", "note": "refined soybean oil"}
+{"i": 88, "gtin": "00850005872023", "flagged": {"milk": "milk"}, "verdict": "keyword false positive", "note": "cashew milk"}
+{"i": 89, "gtin": "00028400662871", "flagged": {"sesame-seeds": "sesame"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 90, "gtin": "00816697020609", "flagged": {"milk": "cream"}, "verdict": "keyword false positive", "note": "cream of tartar"}
+{"i": 91, "gtin": "00014100049401", "flagged": {"soybeans": "soy"}, "verdict": "keyword false positive", "note": "refined soybean oil"}
+{"i": 92, "gtin": "00098308006022", "flagged": {"soybeans": "soy"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 93, "gtin": "00850000429628", "flagged": {"soybeans": "soy"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 94, "gtin": "00856260004070", "flagged": {"milk": "butter", "nuts": "almond"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 95, "gtin": "00041780002532", "flagged": {"milk": "butter"}, "verdict": "keyword false positive", "note": "peanut butter"}
+{"i": 96, "gtin": "00086700676707", "flagged": {"nuts": "almond"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 97, "gtin": "00016000182943", "flagged": {"soybeans": "soy"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 98, "gtin": "00078742280530", "flagged": {"milk": "milk"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 99, "gtin": "00854758001723", "flagged": {"milk": "cream"}, "verdict": "keyword false positive", "note": "coconut cream"}

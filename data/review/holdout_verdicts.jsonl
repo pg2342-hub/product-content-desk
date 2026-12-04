@@ -1,0 +1,50 @@
+{"i": 0, "gtin": "00041196136135", "flagged": {"eggs": "egg", "gluten": "semolina"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 1, "gtin": "00052000048292", "flagged": {"milk": "whey"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 2, "gtin": "00048000005595", "flagged": {"fish": "tuna"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 3, "gtin": "00858148003885", "flagged": {"milk": "milk"}, "verdict": "keyword false positive", "note": "coconut-milk with a hyphen, and oat milk"}
+{"i": 4, "gtin": "00036632039323", "flagged": {"milk": "milk"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 5, "gtin": "04099100008227", "flagged": {"milk": "milk"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 6, "gtin": "00015300200708", "flagged": {"soybeans": "soy"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 7, "gtin": "00049508251170", "flagged": {"milk": "whey"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 8, "gtin": "00070662404010", "flagged": {"milk": "lactose", "gluten": "wheat"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 9, "gtin": "00073731140017", "flagged": {"soybeans": "soybean"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 10, "gtin": "00052000047851", "flagged": {"milk": "whey"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 11, "gtin": "00854708003647", "flagged": {"milk": "milk", "eggs": "egg"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 12, "gtin": "00070470230313", "flagged": {"milk": "milk"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 13, "gtin": "00044000071967", "flagged": {"soybeans": "soy"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 14, "gtin": "00850004216996", "flagged": {"milk": "milk"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 15, "gtin": "00070074665474", "flagged": {"soybeans": "soy"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 16, "gtin": "00021130141401", "flagged": {"milk": "cheese"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 17, "gtin": "00603812029018", "flagged": {"eggs": "eggs"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 18, "gtin": "00070074575131", "flagged": {"milk": "casein"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 19, "gtin": "00047053123423", "flagged": {"gluten": "wheat"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 20, "gtin": "00708971917722", "flagged": {"milk": "milk", "eggs": "eggs"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 21, "gtin": "00034000938223", "flagged": {"milk": "milk", "soybeans": "soy"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 22, "gtin": "00085239154151", "flagged": {"nuts": "pine nuts"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 23, "gtin": "00000020732592", "flagged": {"eggs": "egg"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 24, "gtin": "00043000081235", "flagged": {"gluten": "wheat", "soybeans": "soy"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 25, "gtin": "00016000311398", "flagged": {"soybeans": "soy"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 26, "gtin": "00675825704909", "flagged": {"milk": "milk", "gluten": "wheat", "soybeans": "soy"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 27, "gtin": "00041000008870", "flagged": {"milk": "whey", "gluten": "durum"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 28, "gtin": "00851463005831", "flagged": {"milk": "whey"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 29, "gtin": "00078742015774", "flagged": {"milk": "butter"}, "verdict": "unclear", "note": "natural butter flavor: may or may not be dairy"}
+{"i": 30, "gtin": "00742365005183", "flagged": {"milk": "milk"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 31, "gtin": "00051000277268", "flagged": {"milk": "butter", "eggs": "eggs", "gluten": "wheat", "soybeans": "soy"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 32, "gtin": "00031400034166", "flagged": {"gluten": "wheat"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 33, "gtin": "00036632019684", "flagged": {"milk": "milk"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 34, "gtin": "00193968051730", "flagged": {"nuts": "pine nuts"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 35, "gtin": "00072180552914", "flagged": {"milk": "cheese", "eggs": "eggs", "gluten": "wheat"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 36, "gtin": "00016000287327", "flagged": {"milk": "whey", "nuts": "almonds"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 37, "gtin": "00850034905259", "flagged": {"milk": "cheese"}, "verdict": "keyword false positive", "note": "cheese alternative"}
+{"i": 38, "gtin": "00643843720485", "flagged": {"milk": "milk"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 39, "gtin": "00034000176120", "flagged": {"milk": "milk", "gluten": "wheat", "soybeans": "soy"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 40, "gtin": "00085239189412", "flagged": {"gluten": "wheat"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 41, "gtin": "00076840002276", "flagged": {"milk": "milk"}, "verdict": "keyword false positive", "note": "sunflower milk"}
+{"i": 42, "gtin": "00016000411265", "flagged": {"peanuts": "peanut"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 43, "gtin": "00041415202191", "flagged": {"peanuts": "peanuts"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 44, "gtin": "00850008237980", "flagged": {"peanuts": "peanut"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 45, "gtin": "00034000560653", "flagged": {"gluten": "wheat"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 46, "gtin": "00016000319134", "flagged": {"gluten": "wheat", "soybeans": "soy"}, "verdict": "listing text lacks it", "note": ""}
+{"i": 47, "gtin": "00030100127000", "flagged": {"peanuts": "peanut"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 48, "gtin": "00085239065365", "flagged": {"fish": "tuna"}, "verdict": "listing text has it, tag missing", "note": ""}
+{"i": 49, "gtin": "00071078402997", "flagged": {"milk": "milk"}, "verdict": "listing text has it, tag missing", "note": ""}

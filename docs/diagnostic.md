@@ -1,0 +1,133 @@
+# Product content desk: diagnostic
+
+**Setting.** A grocery retailer's product content desk: the team that turns supplier data into the product pages shoppers read. The question is where AI actually pays off on that desk, and where it doesn't.
+
+**Data.** No retailer's internal data is used. Two public sources stand in for the two sides of the desk, joined on the product barcode:
+
+- **Before, the supplier feed:** USDA FoodData Central, Branded Foods (October 2026 release). These are labels that brand owners submit through the industry's data networks (Label Insight and GDSN): 443,254 products.
+- **After, the listing:** Open Food Facts, products sold in the United States: 959,761 products.
+
+363,590 products appear in both. For 298,137 of them, Open Food Facts imported USDA data at some point, so the listing is partly a copy of the feed. Those are left out. **The 63,934 that remain are independent listings, built from shopper scans and label photos.** Every number below is about those, unless it says otherwise.
+
+Open Food Facts is a crowd-built catalogue, not a retailer's. It is a fair stand-in for a listing that drifts away from its source, but its gaps are larger than a well-run desk's. Read the rates as the shape of the problem, not a benchmark.
+
+## Summary
+
+1. **The data exists upstream but never reaches the page.** The supplier sent ingredients for 100% of these products. 71.3% of the listings have none. The same holds for category (73.2% missing) and quantity (71.7%).
+2. **Listings go stale.** For 21.7% of products, the supplier changed the record after the listing was last edited. Supplier records change about once every two years per product (0.54 changes a year).
+3. **About 7% of listings show incomplete allergen information.** Where both sides have ingredients, an estimated 7.4% of listings miss a major allergen that the supplier's ingredients declare (likely range 5.8% to 8.9%).
+4. **A naive keyword rule cannot run that check, but a careful one mostly can.**
+   - A naive rule flags 15.7% of products, and half of those flags are false: cocoa butter, cream of tartar, almond milk, refined soybean oil.
+   - A rules file that knows those look-alikes is right on 92% of its flags, tested on products it was not written against.
+   - What is left is a long tail: "cheese alternative", "sunflower milk", garbled photo text.
+5. **Most of the fix is not AI.** Copying fields across from the feed, re-checking listings when the feed changes, and screening for allergens are all rules. AI earns its place in three narrower jobs: the long tail the rules miss, a reason a reviewer can check in seconds, and mapping categories once.
+
+**Recommendation: deliver two things first.** Sync from the feed, then an allergen review queue: rules flag, AI explains and catches the long tail, a person approves. Everything else waits.
+
+## Findings
+
+### 1. The supplier's data does not reach the listing
+
+| Field | Listing missing it | Supplier has it |
+|---|---|---|
+| Ingredients | 71.3% | 100% |
+| Category | 73.2% | 100% |
+| Quantity | 71.7% | 99.4% |
+| Brand | 38.0% | 100% |
+| Product name | 0.7% | 94.1% |
+
+The listing almost always has a name, because a shopper or scanner needs one to create it. Nearly everything past the name is missing, though the supplier sent it. This is a data-flow problem. Nothing has to be inferred; it has to be carried across.
+
+### 2. Listings go stale
+
+- 73.4% of products have more than one supplier record. The median is 3.
+- Across the feed, records change 0.54 times per product per year. USDA publishes in batches, so treat this as an average, not a schedule.
+- For 21.7% of products (13,851), the latest supplier record is newer than the listing's last edit. Some of those changes will be cosmetic, others are reformulations. Nobody is told which.
+
+### 3. Allergen gaps, measured carefully
+
+Where both sides have ingredients (18,351 products), I compared the nine major US allergens: milk, eggs, fish, crustacean shellfish, tree nuts, peanuts, wheat, soy and sesame.
+
+- **The keyword screen** flags 2,878 products (15.7%) where the supplier's ingredients name an allergen that the listing doesn't tag.
+- **A hand check of 100 of them, drawn at random,** found:
+  - **50 false alarms.** Cocoa butter, cream of tartar, coconut and almond "milk", peanut butter read as butter. Also highly refined soybean oil and barley malt, which US labelling rules leave out of the major allergens.
+  - **19 real: the tag is missing.** The listing's own ingredients name the allergen, but its allergen field doesn't. Examples: albacore tuna with no fish tag, and "contains: wheat and sesame" with no sesame tag.
+  - **28 real: the listing's ingredients are incomplete.** The supplier lists eggs, wheat, cheese or soy, and the listing's ingredient text doesn't. Usually it was read partially or wrongly from a photo, or it predates the current recipe.
+  - **3 unclear:** macadamia oil, glucose syrup made from wheat, and wheatgrass juice.
+- **Estimate:** 47 of 100 flags are real, so about 1,353 products, or **7.4% of listings with ingredients** (likely 5.8% to 8.9%).
+- **My own first pass got 3 of the 100 wrong.** I judged each product by the first matching word. Two had soy lecithin further down the list, and one had wheatgrass. That is the mistake a hurried reviewer makes, and it's why every mention has to be checked, not the first.
+
+Two failure types, two fixes. A missing tag is a reading problem: something has to understand the ingredient list. Incomplete text is a data-flow problem: the supplier's ingredients should replace it. Both end with a person approving, because this is a safety field.
+
+### 4. Rules do most of the screening; AI does the rest
+
+**A naive rule fails.** A rule that matches "butter" or "milk" cannot tell cocoa butter from butter, or oat milk from milk. Half of its flags were false. A reviewer facing a queue that is wrong half the time stops reading it.
+
+**A careful rules file mostly succeeds.** It knows the look-alikes: cocoa butter, cream of tartar, plant milks, nut butters, refined oils, "free" claims, and trace statements. I wrote it against the first 100 products and tested it on 50 it had never seen:
+
+- **46 of the 50 flags were real**, which is 92% (likely 84% to 99%).
+- **The 4 misses** were "coconut-milk" with a hyphen, "cheese alternative", "sunflower milk", and a "natural butter flavor" that may or may not be dairy.
+
+So screening is a rules job, and the rules file is something the food safety lead can read and own. AI earns its place in three narrower jobs:
+
+1. **The long tail the rules can't list in advance:** new look-alikes, garbled photo text such as "soy lectellin", and other languages.
+2. **The reason.** Each flag needs a sentence a reviewer can check in seconds: what the supplier says, what the listing says, and which of the two failure types this is.
+3. **Telling a missing tag from a stale recipe,** which needs the dates and both texts read together.
+
+What this test can't show yet is recall: how many real gaps neither the naive nor the careful rules flag. That needs a sample of unflagged products, and it is the first test in the brief.
+
+### 5. Categories do not line up
+
+The supplier uses 218 categories. The listings use 3,364 distinct category tags. Mapping one system to the other is fuzzy, and many-to-many. But it is a property of the category pair, not of each product. So map the categories once: AI suggests a mapping for each of the 218, a person confirms it, and from then on it is a lookup table.
+
+## Opportunities
+
+| # | Opportunity | Verdict | Value | Effort | Risk |
+|---|---|---|---|---|---|
+| 1 | Fill empty listing fields from the feed (ingredients, quantity, brand) | Plain rules | High: about 7 in 10 listings | Low | Low, once allergens pass through #3 |
+| 2 | Watch the feed and re-queue a listing when its supplier record changes | Plain rules | Medium: 21.7% stale today | Low | Low |
+| 3 | Allergen review queue: rules flag, AI explains and catches the long tail, a person approves | Rules first, AI second, a person decides | High: about 7% of listings, and a safety field | Medium | Contained: nothing changes without approval |
+| 4 | Map supplier categories to the store's categories | AI once, then a table | Medium | Low | Low |
+| 5 | Check nutrition arithmetic (stated calories against the nutrients) | Plain rules | Low: 5.8% of listings have an error, mostly calories | Low | Low |
+| 6 | Read ingredients from label photos | AI, but not now | Low here: the feed already has ingredients for every product | Medium | Medium |
+
+**Deliver first: #1 with #2, then #3.** Sync closes most gaps, but it pours supplier ingredients into listings that a person has never checked. So the allergen queue has to ship with it. Together they make the content desk trustworthy, then complete. #4 is a one-week job that can follow. #6 is the one people usually ask for first, and the one this data says to leave for last.
+
+## Money, with every assumption stated
+
+**The labour case is modest.**
+
+- Assume a store carries 30,000 food products (an assumption; typical for a US supermarket).
+- At the measured 0.54 supplier changes per product per year, that is about 16,200 listing updates a year.
+- At 10 minutes per update (a mid-range vendor benchmark of 6 to 16, treated as an assumption), that is about 2,700 hours a year, or one and a half people.
+
+Sync removes most of that, but it is not the reason to do this.
+
+**The real case is risk and completeness.**
+
+- At 7.4%, a 30,000-product catalogue has around 2,200 listings with incomplete allergen information.
+- Undeclared allergens are one of the most common causes of food recalls in the US.
+- Returns and lost sales from missing or wrong product information are a recurring finding in retail surveys. Those figures come from vendors, so this memo does not lean on them.
+
+The honest pitch: the labour saving pays for the work, and the allergen queue is why it can't wait.
+
+## What a person still owns
+
+- Approving every allergen change before it reaches a shopper.
+- Approving the 218 category mappings once, and any new supplier category after that.
+- Deciding which kinds of supplier change matter enough to re-review: recipe and allergens always, packaging photos never.
+
+## Open questions for a real engagement
+
+1. How many listings does the desk change a week today, and how long does each take? That replaces the 10-minute assumption.
+2. Which supplier networks feed this store, and how often do they deliver? That sets how fresh sync can be.
+3. Who signs off on allergen information today, and is it written down? The queue should match the existing process, not invent a new one.
+
+## Method
+
+- **Data:** USDA FoodData Central Branded Foods (public domain, released October 29, 2026). Open Food Facts food products (ODbL), read December 4, 2026.
+- **Join:** barcodes reduced to digits and padded to 14 (GTIN-14). The latest supplier record per barcode. Open Food Facts listings tagged with a USDA data source were excluded.
+- **Allergen screen:** keyword match on the supplier's ingredients for the nine major US allergens, compared with the listing's allergen tags.
+- **Hand check:** a random sample of 100 flagged products, fixed seed. Each verdict is recorded with its reason in `data/review/allergen_sample_verdicts.jsonl`, and the three I corrected on a second look are marked. The range is a 95% normal interval.
+- **Rules test:** `desk/rules.py`, written against those 100, then tested on 50 different products it flagged (`data/review/holdout_verdicts.jsonl`). The rules were not changed after seeing the 50.
+- **Reproduce:** `scripts/prepare.py`, `scripts/allergen_sample.py`, `scripts/holdout_sample.py`, then `scripts/metrics.py`. Every number here is in `data/metrics.json`.
