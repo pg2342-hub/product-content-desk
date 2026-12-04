@@ -82,6 +82,13 @@ def main():
             print(" ", image_url(parse(r["meta"])), "|", gold_text(r)[:80])
         return
 
+    env = ROOT / ".env"  # ANTHROPIC_API_KEY=..., kept out of git
+    if env.exists():
+        import os
+        for line in env.read_text().splitlines():
+            k, _, v = line.partition("=")
+            if k.strip() and v.strip():
+                os.environ.setdefault(k.strip(), v.strip())
     import anthropic
     from desk.label_reader import read_label
     client = anthropic.Anthropic()
