@@ -46,6 +46,26 @@ def image_url(meta):
     return meta["url"].replace("static.openfoodfacts.org", "images.openfoodfacts.org").replace(".json", ".jpg")
 
 
+PHOTOS = ROOT / "data/raw/label_photos"
+
+
+def local_photo(url, meta):
+    """A local copy of the photo (git-ignored), fetched once, so the API never has to download it."""
+    import time
+    import urllib.request
+    PHOTOS.mkdir(parents=True, exist_ok=True)
+    path = PHOTOS / f"{meta['barcode']}_{meta['image_id']}.jpg"
+    if not path.exists():
+        for attempt in range(3):
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "product-content-desk research script"})
+                path.write_bytes(urllib.request.urlopen(req, timeout=60).read())
+                break
+            except OSError:
+                time.sleep(3 * (attempt + 1))
+    return str(path) if path.exists() else None
+
+
 def words(t):
     return re.findall(r"[a-z0-9]+", (t or "").lower())
 
@@ -73,6 +93,8 @@ def main():
     ap.add_argument("--model", default="claude-opus-5-5")
     ap.add_argument("--effort", default="medium")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--only-missing", action="store_true", help="read only photos not already in --out, and append")
     args = ap.parse_args()
 
     picked, total, english = sample(args.n)
@@ -93,12 +115,19 @@ def main():
     from desk.label_reader import read_label
     client = anthropic.Anthropic()
     results, cost = [], 0.0
-    with OUT.open("w") as f:
+    out = Path(args.out)
+    done = set()
+    if args.only_missing and out.exists():
+        done = {json.loads(line)["barcode"] for line in out.open()}
+    with out.open("a" if args.only_missing else "w") as f:
         for r in picked:
             meta, gold = parse(r["meta"]), gold_text(r)
+            if meta["barcode"] in done:
+                continue
             url = image_url(meta)
             try:
-                reading = read_label(url, client=client, model=args.model, effort=args.effort)
+                reading = read_label(url, client=client, model=args.model, effort=args.effort,
+                                     image_path=local_photo(url, meta))
             except anthropic.BadRequestError as e:  # for example an image the API cannot fetch
                 print("  skipped", meta["barcode"], e.message[:100])
                 continue
@@ -124,7 +153,7 @@ def main():
     print(f"photos where an allergen in the marked list was dropped: {sum(1 for r in results if r['allergens_dropped'])}")
     print(f"photos where the reading has an allergen the marked list lacks: {sum(1 for r in results if r['allergens_added'])}")
     print(f"marked incomplete by the model: {sum(1 for r in results if not r['complete'])}")
-    print(f"written to {OUT}")
+    print(f"written to {out}")
 
 
 if __name__ == "__main__":

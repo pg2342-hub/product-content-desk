@@ -39,6 +39,15 @@ SCHEMA = {
 }
 
 
+def _source(url: str, path: str | None) -> dict:
+    if not path:
+        return {"type": "url", "url": url}
+    import base64
+    data = open(path, "rb").read()
+    kind = "image/png" if data[:4] == b"\x89PNG" else "image/jpeg"
+    return {"type": "base64", "media_type": kind, "data": base64.standard_b64encode(data).decode()}
+
+
 @dataclass
 class Reading:
     found: bool
@@ -54,17 +63,19 @@ class Reading:
 
 
 def read_label(image_url: str, client: anthropic.Anthropic | None = None, model: str = MODEL,
-               effort: str = "medium") -> Reading:
+               effort: str = "medium", image_path: str | None = None) -> Reading:
+    """Read one label. Pass image_path to send a local copy of the photo instead of its URL."""
     client = client or anthropic.Anthropic()
+    # A declined request is re-run on a fallback model in the same call. Haiku has no server-side fallback.
+    fallback = {} if "haiku" in model else {"betas": ["server-side-fallback-2026-07-01"], "fallbacks": "default"}
     response = client.beta.messages.create(
         model=model,
         max_tokens=16000,
-        betas=["server-side-fallback-2026-07-01"],
-        fallbacks="default",  # a declined request is re-run on a fallback model in the same call
+        **fallback,
         output_config={"effort": effort, "format": {"type": "json_schema", "schema": SCHEMA}},
         system=SYSTEM,
         messages=[{"role": "user", "content": [
-            {"type": "image", "source": {"type": "url", "url": image_url}},
+            {"type": "image", "source": _source(image_url, image_path)},
             {"type": "text", "text": "Copy the ingredient list from this label."},
         ]}],
     )

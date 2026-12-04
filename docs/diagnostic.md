@@ -20,7 +20,7 @@ Open Food Facts is a crowd-built catalogue, not a retailer's. It is a fair stand
    - A naive rule flags 15.7% of products, and half of those flags are false: cocoa butter, cream of tartar, almond milk, refined soybean oil.
    - A rules file that knows those look-alikes is right on 92% of its flags, tested on products it was not written against.
    - What is left is a long tail: "cheese alternative", "sunflower milk", garbled photo text.
-5. **Most of the fix is not AI.** For products in the supplier feed, copying fields across, re-checking when the feed changes, and screening for allergens are all rules. AI earns its place in narrower jobs: the long tail the rules miss, a reason a reviewer can check in seconds, and mapping categories once. Its biggest job is outside the feed: reading label photos for the 62% of US listings that have no supplier record.
+5. **Most of the fix is not AI.** For products in the supplier feed, copying fields across, re-checking when the feed changes, and screening for allergens are all rules. AI earns its place in narrower jobs: the long tail the rules miss, a reason a reviewer can check in seconds, and mapping categories once. Its biggest job is outside the feed: reading label photos for the 62% of US listings that have no supplier record. On 107 test labels the cheapest Claude model lost no allergen, at under a tenth of a cent a photo.
 
 **Recommendation: deliver two things first.** Sync from the feed, then an allergen review queue: rules flag, AI explains and catches the long tail, a person approves. Everything else waits.
 
@@ -87,20 +87,28 @@ This is a check of vocabulary, not a full measure of recall, but it points one w
 
 The supplier uses 218 categories. The listings use 3,364 distinct category tags. Mapping one system to the other is fuzzy, and many-to-many. But it is a property of the category pair, not of each product. So map the categories once: AI suggests a mapping for each of the 218, a person confirms it, and from then on it is a lookup table.
 
-### 6. Reading label photos works, on a first test
+### 6. Reading label photos works, and the cheapest model is enough
 
-For products with no supplier record, the label photo is the only source. I tested Claude Opus 5.5 on 20 English label photos from Open Food Facts' ingredient-detection set, where a person had marked the ingredient list in the label's text. The model was told to copy the list exactly, write [illegible] rather than guess, and flag anything cut off.
+For products with no supplier record, the label photo is the only source. I tested two Claude models on all 107 English label photos in Open Food Facts' ingredient-detection test set, where a person had marked the ingredient list in the label's text. The models were told to:
+- copy the list exactly,
+- write [illegible] rather than guess,
+- flag anything cut off or hidden.
 
-- **No allergen was lost.** On none of the 20 did the reading drop an allergen that the marked list has.
-- **Three readings had an allergen the marked list lacks, and all three were right.** The label prints an allergen statement ("Allergy advice: contains milk", "Contains: wheat & soy") that the marked list left out.
-- **The text matches closely:** a median word overlap of 0.96. The three lowest scores were gaps in the marked list, not the model:
-  - a sub-ingredient breakdown the list omits;
-  - Latvian and Russian text mixed into it;
-  - "Bye flour" misread for "Rye flour".
-- **It flagged its own doubt once:** glare over two words, which it named.
-- **Cost:** $0.53 for the 20, about 2.6 cents a photo.
+| | Claude Opus 5.5 | Claude Haiku 5.5 |
+|---|---|---|
+| Allergens lost against the marked list | 0 real (1 apparent, explained below) | 0 real (the same 1) |
+| Allergens the reading adds | 7, all correct | the same 7 |
+| Median word overlap with the marked list | 0.92 | 0.92 |
+| Lists the model flagged as partly unreadable | 14 | 16 |
+| Cost per photo | 2.7 cents | 0.08 cents |
+| Cost for all 107 | $2.90 | $0.09 |
 
-Twenty photos is a first test, not a result. The next step is the 107 English photos in the set (about $2.80), and the same run on a cheaper model, to see whether the accuracy holds at a fraction of the cost. The test also found a gap in the rules file ("butterfat" was not counted as milk), now fixed.
+- **The one apparent loss is an error in the marked list.** A fold on the label hid part of "soybean oil", and the marked text reads "SOYBEAN OSALT". Both models read "soybean oil", marked the fold as illegible, and flagged the list as incomplete. Refined soybean oil is not a major allergen, so nothing was lost.
+- **The 7 additions are allergen statements printed on the label** that the marked list left out: "Contains: wheat & soy", "Allergy advice: contains soy and milk", "If seeded, sesame seeds added", and "milk protein, lactose (milk)" in a list the marking cut short.
+- **Low word scores mostly come from the marked list:** misread words ("Bye flour" for rye), other languages mixed in, or sub-ingredient breakdowns it skipped.
+- **The test found gaps in my rules file, not in the models.** It treated "may be present", "made on equipment that processes" and "trace amounts of" as ingredients, and missed "butterfat". All four are fixed. The rules still keep every real gap in the earlier hand-checked samples.
+
+**Use the cheaper model.** On these 107 labels Haiku matched Opus on every allergen, for about 3% of the cost. At 0.08 cents a photo, reading 300,000 labels costs about $260. The reason to pay more would be harder labels than these, and the review queue will show that: track how often reviewers correct Haiku's readings.
 
 ## Opportunities
 
@@ -111,7 +119,7 @@ Twenty photos is a first test, not a result. The next step is the 107 English ph
 | 3 | Allergen review queue: rules flag, AI explains and catches the long tail, a person approves | Rules first, AI second, a person decides | High: about 7% of listings, and a safety field | Medium | Contained: nothing changes without approval |
 | 4 | Map supplier categories to the store's categories | AI once, then a table | Medium | Low | Low |
 | 5 | Check nutrition arithmetic (stated calories against the nutrients) | Plain rules | Low: 5.8% of listings have an error, mostly calories | Low | Low |
-| 6 | Read ingredients from label photos, for products with no supplier record | AI, with a person approving allergens | High where it applies: 62% of US listings have no supplier record. First test: no allergen lost on 20 photos | Medium | Medium: photos can be partial or blurred; the model flags it |
+| 6 | Read ingredients from label photos, for products with no supplier record | AI (the cheapest model), with a person approving allergens | High where it applies: 62% of US listings have no supplier record. No allergen lost on 107 test photos | Medium | Medium: photos can be partial or blurred; the model flags it |
 
 **Deliver first: #1 with #2, then #3.** Sync closes most gaps, but it pours supplier ingredients into listings that a person has never checked. So the allergen queue has to ship with it. Together they make the content desk trustworthy, then complete. #4 is a one-week job that can follow.
 
@@ -153,6 +161,6 @@ The honest pitch: the labour saving pays for the work, and the allergen queue is
 - **Join:** barcodes reduced to digits and padded to 14 (GTIN-14). The latest supplier record per barcode. Open Food Facts listings tagged with a USDA data source were excluded.
 - **Allergen screen:** keyword match on the supplier's ingredients for the nine major US allergens, compared with the listing's allergen tags.
 - **Hand check:** a random sample of 100 flagged products, fixed seed. Each verdict is recorded with its reason in `data/review/allergen_sample_verdicts.jsonl`, and the three I corrected on a second look are marked. The range is a 95% normal interval.
-- **Label photos:** `desk/label_reader.py` and `scripts/eval_labels.py`, on the Open Food Facts ingredient-detection test split (CC BY-SA 4.0). Every reading is in `data/review/label_eval.jsonl`.
+- **Label photos:** `desk/label_reader.py` and `scripts/eval_labels.py`, on the Open Food Facts ingredient-detection test split (CC BY-SA 4.0). Every reading is in `data/review/label_eval_opus.jsonl` and `label_eval_haiku.jsonl`; `scripts/compare_labels.py` rescores them with the current rules.
 - **Rules test:** `desk/rules.py`, written against those 100, then tested on 50 different products it flagged (`data/review/holdout_verdicts.jsonl`). The rules were not changed after seeing the 50.
 - **Reproduce:** `scripts/prepare.py`, `scripts/allergen_sample.py`, `scripts/holdout_sample.py`, then `scripts/metrics.py`. Every number here is in `data/metrics.json`.

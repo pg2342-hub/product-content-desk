@@ -1,0 +1,123 @@
+{
+ "photos_both_read": 107,
+ "opus": {
+  "median_f1": 0.92,
+  "f1_below_0_8": 19,
+  "allergen_dropped": [
+   [
+    "0051933204508",
+    [
+     "soybeans"
+    ]
+   ]
+  ],
+  "allergen_added": [
+   [
+    "0039217051468",
+    [
+     "soybeans"
+    ]
+   ],
+   [
+    "0071873281018",
+    [
+     "milk"
+    ]
+   ],
+   [
+    "0072250021098",
+    [
+     "sesame-seeds"
+    ]
+   ],
+   [
+    "0628915013726",
+    [
+     "soybeans"
+    ]
+   ],
+   [
+    "5060184081627",
+    [
+     "milk",
+     "nuts"
+    ]
+   ],
+   [
+    "8801019608940",
+    [
+     "gluten"
+    ]
+   ],
+   [
+    "9300601379521",
+    [
+     "soybeans"
+    ]
+   ]
+  ],
+  "marked_incomplete": 14,
+  "cost_usd": 2.903,
+  "cost_per_photo": 0.0271
+ },
+ "haiku": {
+  "median_f1": 0.92,
+  "f1_below_0_8": 18,
+  "allergen_dropped": [
+   [
+    "0051933204508",
+    [
+     "soybeans"
+    ]
+   ]
+  ],
+  "allergen_added": [
+   [
+    "0039217051468",
+    [
+     "soybeans"
+    ]
+   ],
+   [
+    "0071873281018",
+    [
+     "milk"
+    ]
+   ],
+   [
+    "0072250021098",
+    [
+     "sesame-seeds"
+    ]
+   ],
+   [
+    "0628915013726",
+    [
+     "soybeans"
+    ]
+   ],
+   [
+    "5060184081627",
+    [
+     "milk",
+     "nuts"
+    ]
+   ],
+   [
+    "8801019608940",
+    [
+     "gluten"
+    ]
+   ],
+   [
+    "9300601379521",
+    [
+     "soybeans"
+    ]
+   ]
+  ],
+  "marked_incomplete": 16,
+  "cost_usd": 0.088,
+  "cost_per_photo": 0.0008
+ }
+}

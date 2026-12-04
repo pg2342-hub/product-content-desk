@@ -28,7 +28,8 @@ NOT_DECLARATIONS = [
     r"buckwheat",
 ]
 # Trace statements are warnings, not ingredients.
-TRACES = re.compile(r"(may contain|made (in|on) (a )?(facility|shared equipment|equipment)|processed in a facility|manufactured (in|on) a?[\w ]*facility)[^.]*\.?", re.I)
+TRACES = re.compile(r"(may (also )?contain|may be present|may include traces|traces? of|(contains )?trace amounts? of|"
+                    r"(made|manufactured|produced|processed|packed|packaged) (in|on|with) [\w ,&-]*?(facility|equipment|line|plant|premises))[^.]*\.?", re.I)
 
 
 def clean(text: str) -> str:
