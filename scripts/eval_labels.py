@@ -31,7 +31,7 @@ from desk.rules import declared  # noqa: E402
 SRC = ROOT / "data/raw/ingredient-detection/ingredient_detection_dataset_test.jsonl.gz"
 OUT = ROOT / "data/review/label_eval.jsonl"
 ENGLISH = re.compile(r"\b(sugar|salt|water|oil|flour|natural|flavor|acid|milk|corn|syrup|contains|less than)\b", re.I)
-NOT_ENGLISH = re.compile(r"\b(de|en|et|und|con|del|des|suiker|zout|farinha|azucar|azúcar|sucre|zucker|zucchero|sel|sal|aceite|huile|leite|lait|eau|wasser|agua|água|acqua|met|van|ou|y|e)\b", re.I)
+NOT_ENGLISH = re.compile(r"\b(de|en|et|und|con|del|des|suiker|zout|farinha|azucar|azúcar|sucre|zucker|zucchero|sel|sal|aceite|huile|leite|lait|eau|wasser|agua|água|acqua|met|van|ou|y|e|z|i|woda|cukier)\b", re.I)
 
 
 def parse(v):
