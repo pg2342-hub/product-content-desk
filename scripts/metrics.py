@@ -66,6 +66,16 @@ m["supplier_categories"] = one("select count(distinct branded_food_category) fro
 m["listing_categories"] = one("select count(distinct s) from (select unnest(categories_tags) s from p)")
 m["supplier_source_split"] = dict(c.sql("select data_source, count(*) from p group by 1 order by 2 desc").fetchall())
 
+# Listings with no supplier record at all: label photos are their only source.
+c.sql(f"create view nofeed as select * from '{WORK / 'off_us.parquet'}' o where not exists "
+      f"(select 1 from '{WORK / 'usda_latest.parquet'}' u where u.gtin = o.gtin)")
+m["no_supplier_record"] = one("select count(*) from nofeed")
+m["no_supplier_record_pct"] = pct(m["no_supplier_record"], m["off_us_products"])
+m["no_supplier_record_no_ingredients"] = one(
+    "select count(*) from nofeed where list_contains(states_tags, 'en:ingredients-to-be-completed')")
+m["no_supplier_record_no_ingredients_with_photos"] = one(
+    "select count(*) from nofeed where list_contains(states_tags, 'en:ingredients-to-be-completed') and coalesce(max_imgid, 0)::int > 0")
+
 # Allergens: the keyword screen, then the hand-checked sample of 100.
 review = ROOT / "data" / "review"
 both = one("select count(*) from p where ingredients_text is not null and len(ingredients_text) > 0")

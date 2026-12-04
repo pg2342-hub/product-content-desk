@@ -53,6 +53,10 @@
     "GDSN": 4498,
     "NZGDSN": 39
   },
+  "no_supplier_record": 596171,
+  "no_supplier_record_pct": 62.1,
+  "no_supplier_record_no_ingredients": 491918,
+  "no_supplier_record_no_ingredients_with_photos": 314396,
   "allergen": {
     "pairs_both_have_ingredients": 18351,
     "keyword_flagged": 2878,
