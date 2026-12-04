@@ -83,6 +83,23 @@ So screening is a rules job, and the rules file is something the food safety lea
 
 This is a check of vocabulary, not a full measure of recall, but it points one way. **In a clean supplier feed, a careful rules file misses very little.** The model is worth running for the reasons and for messier inputs, not to find more allergens in typed ingredient lists.
 
+### 4b. The model's reasons, measured
+
+For each flag, Claude Haiku 5.5 says which case it is (tag missing, listing text incomplete, false alarm) and writes one sentence for the reviewer. I scored its calls against my hand checks of 146 flags; the 4 I marked unclear are left out.
+
+- **First prompt:** it agreed on 123 of 146, but called 3 real gaps false alarms. The causes:
+  - it thought lactose doesn't declare milk;
+  - it thought soy lecithin is exempt;
+  - it dismissed two products where the supplier and the listing describe different products.
+- **Revised prompt:**
+  - **What changed:** it states the lactose and lecithin facts, adds a "different product" case, and says to never dismiss when unsure.
+  - **Real gaps dismissed:** 1. Agreement fell to 116 of 146, because it now sends more false alarms to the reviewer, which is the right trade for a safety field.
+  - **Caveat:** it was revised after seeing these products, so its numbers are optimistic.
+- **A new finding: one barcode, two products.** On 11 flags the model said the supplier and the listing describe different products. I checked them: about 7 really are (a pizza against a peanut butter bread, a meat sauce against "rice, sugar, and salt"); the rest are variety packs, or a listing that captured the nutrition panel. A barcode attached to the wrong record needs fixing before any allergen question makes sense.
+- **Cost:** under 4 hundredths of a cent per flag ($0.05 for 150).
+
+The model never decides alone. A reviewer sees its case and reason, and dismisses or approves.
+
 ### 5. Categories do not line up
 
 The supplier uses 218 categories. The listings use 3,364 distinct category tags. Mapping one system to the other is fuzzy, and many-to-many. But it is a property of the category pair, not of each product. So map the categories once: AI suggests a mapping for each of the 218, a person confirms it, and from then on it is a lookup table.
