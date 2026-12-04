@@ -70,11 +70,18 @@ Two failure types, two fixes. A missing tag is a reading problem: something has 
 
 So screening is a rules job, and the rules file is something the food safety lead can read and own. AI earns its place in three narrower jobs:
 
-1. **The long tail the rules can't list in advance:** new look-alikes, garbled photo text such as "soy lectellin", and other languages.
+1. **The long tail the rules can't list in advance:** new look-alikes like "cheese alternative", and messier inputs than this feed has: garbled photo text such as "soy lectellin", and other languages.
 2. **The reason.** Each flag needs a sentence a reviewer can check in seconds: what the supplier says, what the listing says, and which of the two failure types this is.
 3. **Telling a missing tag from a stale recipe,** which needs the dates and both texts read together.
 
-What this test can't show yet is recall: how many real gaps neither the naive nor the careful rules flag. That needs a sample of unflagged products, and it is the first test in the brief.
+**What do the rules miss?** Among the 16,787 products the rules don't flag, I searched for rarer words that declare an allergen: miso, tamari, kefir, bulgur, "tree nuts", shellfish, and others. 19 products had one that the listing doesn't tag. On inspection, almost none are real gaps:
+
+- chickpea and rice miso, which contain no soy;
+- water kefir, which is not dairy;
+- "tree nut-free" claims and facility statements;
+- "contains tree nuts: coconut", where coconut is not treated as a tree nut.
+
+This is a check of vocabulary, not a full measure of recall, but it points one way. **In a clean supplier feed, a careful rules file misses very little.** The model is worth running for the reasons and for messier inputs, not to find more allergens in typed ingredient lists.
 
 ### 5. Categories do not line up
 
