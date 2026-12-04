@@ -6,7 +6,7 @@ ALLERGENS = ["milk", "eggs", "fish", "crustaceans", "nuts", "peanuts", "gluten",
 
 # Words that declare each allergen.
 DECLARES = {
-    "milk": r"\b(milk|cream|butter|buttermilk|whey|casein(ate)?|cheese|lactose|yogh?urt|ghee|curds?|milkfat)\b",
+    "milk": r"\b(milk|cream|butter|buttermilk|butterfat|butter ?oil|whey|casein(ate)?|cheese|lactose|yogh?urt|ghee|curds?|milkfat)\b",
     "eggs": r"\b(eggs?|egg whites?|egg yolks?|albumin)\b",
     "fish": r"\b(fish|anchov(y|ies)|tuna|salmon|cod|pollock|tilapia|sardines?|trout|haddock)\b",
     "crustaceans": r"\b(shrimp|crab|lobster|crayfish|prawns?|crawfish)\b",
