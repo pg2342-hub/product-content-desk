@@ -1,0 +1,39 @@
+{
+ "scored": 146,
+ "agree": 116,
+ "agree_pct": 79.5,
+ "by_hand_verdict": {
+  "false alarm": {
+   "n": 53,
+   "agree": 38,
+   "model_said": {
+    "false alarm": 38,
+    "tag missing": 7,
+    "listing text incomplete": 8
+   }
+  },
+  "listing text incomplete": {
+   "n": 52,
+   "agree": 43,
+   "model_said": {
+    "listing text incomplete": 33,
+    "tag missing": 8,
+    "false alarm": 1,
+    "different product": 10
+   }
+  },
+  "tag missing": {
+   "n": 41,
+   "agree": 35,
+   "model_said": {
+    "listing text incomplete": 5,
+    "tag missing": 35,
+    "different product": 1
+   }
+  }
+ },
+ "real_gaps_called_false_alarm": [
+  "00024126018312"
+ ],
+ "cost_usd_total": 0.0535
+}
